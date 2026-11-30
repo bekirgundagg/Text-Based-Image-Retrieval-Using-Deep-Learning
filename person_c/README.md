@@ -80,3 +80,18 @@ an uncontaminated zero-shot evaluation. BERT captions are English and truncated 
 - BERT: https://huggingface.co/google-bert/bert-base-uncased
 
 Respect the source datasets' research/education usage terms. No data is redistributed here.
+
+## Observed pilot result (2026-11-24)
+
+Tesla T4, 256 training images, 64 validation images, 640 caption queries.
+Best epoch: 25/30. R@1 = 10.31%, R@5 = 34.06%, R@10 = 50.47%.
+Feature extraction: 9.04 seconds; all 30 head-training epochs: 1.49 seconds.
+These exclude downloads, model loading, and setup; they are not full fine-tuning timings.
+The two semantic unit tests passed in Colab, as did the 11,788 image/caption count
+and official archive checksum checks. Detailed history and versions are in
+`pilot_results.json` and `pilot_environment.json`.
+
+The current Colab image also contains unrelated Gradio/diffusers packages whose Hub
+version requirements conflict with this Transformers 4 environment. They are not
+used in this pilot. Use a separate environment for a future Gradio/BLIP demo rather
+than upgrading the tested dependencies in place.
