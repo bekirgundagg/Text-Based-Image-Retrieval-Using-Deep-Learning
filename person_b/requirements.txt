@@ -1,0 +1,7 @@
+torch
+torchvision
+transformers
+sentencepiece
+pillow
+numpy
+tqdm
