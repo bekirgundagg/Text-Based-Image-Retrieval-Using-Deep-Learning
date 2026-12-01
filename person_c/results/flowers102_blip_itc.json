@@ -1,0 +1,19 @@
+{
+  "person": "Kişi C",
+  "domain": "İnce taneli",
+  "dataset": "flowers102",
+  "model": "BLIP (ITC-only)",
+  "metrics": {
+    "i2t_r1": 3.3000000000000003,
+    "i2t_r5": 11.0,
+    "i2t_r10": 17.599999999999998,
+    "i2t_medr": 51.0,
+    "i2t_meanr": 97.218,
+    "t2i_r1": 2.1,
+    "t2i_r5": 8.1,
+    "t2i_r10": 14.399999999999999,
+    "t2i_medr": 73.0,
+    "t2i_meanr": 133.651,
+    "rsum": 56.5
+  }
+}
