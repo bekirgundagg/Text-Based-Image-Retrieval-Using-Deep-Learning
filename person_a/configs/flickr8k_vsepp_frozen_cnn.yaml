@@ -1,0 +1,5 @@
+base: flickr8k_vsepp.yaml
+experiment_name: flickr8k_vsepp_frozen_cnn
+setting: "frozen CNN"
+model:
+  finetune_cnn: false

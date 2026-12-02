@@ -1,0 +1,8 @@
+base: _base_vsepp.yaml
+experiment_name: flickr8k_vsepp
+setting: "max-violation, CNN fine-tuned"
+data:
+  name: flickr8k
+  root: data/flickr8k
+  karpathy_json: data/karpathy/dataset_flickr8k.json
+  sample_mode: all_pairs

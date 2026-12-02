@@ -1,0 +1,5 @@
+base: flickr8k_vsepp.yaml
+experiment_name: flickr8k_vsepp_warmup
+setting: "max-violation after 2 warm-up epochs"
+loss:
+  warmup_epochs: 2

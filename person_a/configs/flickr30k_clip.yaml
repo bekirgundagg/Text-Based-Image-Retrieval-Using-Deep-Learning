@@ -1,0 +1,8 @@
+base: _base_clip.yaml
+experiment_name: flickr30k_clip
+setting: "full fine-tune"
+data:
+  name: flickr30k
+  root: data/flickr30k
+  karpathy_json: data/karpathy/dataset_flickr30k.json
+  sample_mode: all_pairs
