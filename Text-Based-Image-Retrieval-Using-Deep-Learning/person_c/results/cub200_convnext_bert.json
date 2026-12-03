@@ -1,0 +1,21 @@
+{
+  "person": "Person C",
+  "domain": "Fine-grained",
+  "dataset": "cub200",
+  "model": "ConvNeXt + BERT Dual-Encoder",
+  "n_images": 5794,
+  "n_captions": 5794,
+  "metrics": {
+    "i2t_r1": 2.98584742837418,
+    "i2t_r5": 10.8560579910252,
+    "i2t_r10": 17.5698998964446,
+    "i2t_medr": 73.0,
+    "i2t_meanr": 238.90075940628236,
+    "t2i_r1": 2.98584742837418,
+    "t2i_r5": 10.027614773904038,
+    "t2i_r10": 16.845012081463583,
+    "t2i_medr": 73.0,
+    "t2i_meanr": 267.3507076285813,
+    "rsum": 61.27027959958578
+  }
+}

@@ -1,0 +1,7 @@
+Dataset,Model,Test images,Test captions,i2t_r1,i2t_r5,i2t_r10,i2t_medr,t2i_r1,t2i_r5,t2i_r10,t2i_medr,rsum
+CUB-200,BLIP zero-shot (ITC + ITM@16),1000,1000,4.4,14.3,20.9,45.0,3.5,14.2,20.6,58.0,77.9
+CUB-200,BLIP zero-shot (ITC-only),1000,1000,2.3,11.4,19.4,45.0,2.6,10.1,16.1,58.0,61.9
+CUB-200,ConvNeXt + BERT Dual-Encoder,5794,5794,2.99,10.86,17.57,73.0,2.99,10.03,16.85,73.0,61.27
+Oxford-102,BLIP zero-shot (ITC + ITM@16),1000,1000,4.5,13.3,19.3,51.0,3.8,12.8,16.9,73.0,70.6
+Oxford-102,BLIP zero-shot (ITC-only),1000,1000,3.3,11.0,17.6,51.0,2.1,8.1,14.4,73.0,56.5
+Oxford-102,ConvNeXt + BERT Dual-Encoder,614,614,9.45,29.8,43.81,13.0,9.45,28.5,43.81,14.5,164.82
