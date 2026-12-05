@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "unchanged_source_files": {
+      "person_a": 41,
+      "person_b": 16
+    },
+    "final_c_results": 10,
+    "unified_rows": 22,
+    "checkpoint_router_tests": 4,
+    "metric_reference_cases": 3,
+    "python_and_notebook_syntax": "passed",
+    "raw_final_json_preserved": "passed"
+  },
+  "not_run": [
+    "Training was not repeated during integration"
+  ],
+  "demo_validation": {
+    "status": "User reported completing Colab demo test",
+    "reported_date": "2026-12-05",
+    "evidence_limitation": "Runtime logs and screenshots not supplied for independent verification"
+  }
+}

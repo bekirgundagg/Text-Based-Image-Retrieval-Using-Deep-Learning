@@ -120,7 +120,7 @@ def read_person_c(folder: Path) -> List[Row]:
         elif "BLIP" in model:
             setting = "zero-shot (COCO pre-trained)"
         else:
-            setting = "trained"
+            setting = f"trained, rescue (best {r['best_epoch']})" if "best_epoch" in r else "trained"
         row = _row("C", r["dataset"], model, setting, [r["metrics"][k] for k in RECALLS])
         if "n_images" in r:
             row.gallery = f"{r['n_images']} / {r['n_captions']}"
@@ -173,7 +173,7 @@ def main() -> None:
     (out / "unified_results.md").write_text(to_markdown(rows), encoding="utf-8")
     (out / "unified_results.tex").write_text(to_latex(rows), encoding="utf-8")
     with open(out / "unified_results.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow([fld.name for fld in fields(Row)])
         for r in rows:
             writer.writerow([getattr(r, fld.name) if not isinstance(getattr(r, fld.name), float)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Sequence
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -25,19 +26,33 @@ class BlipITCRetriever:
         self.processor = BlipProcessor.from_pretrained(model_name)
         self.model = BlipForImageTextRetrieval.from_pretrained(model_name).to(self.device)
 
+    def load_checkpoint(self, checkpoint: str | Path) -> None:
+        """Load a complete trained BLIP state; incompatible weights are errors."""
+        checkpoint = Path(checkpoint)
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f"Trained checkpoint not found: {checkpoint}")
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        self.model.load_state_dict(state, strict=True)
+        self.model.eval()
+
     def _preprocess_images(
         self, image_paths: Sequence[str], batch_size: int = 32
     ) -> torch.Tensor:
         """Preprocess all images once into a CPU fp16 pixel_values tensor (N_img, 3, H, W)."""
-        tensors: list[torch.Tensor] = []
+        # REVIEWED_SINGLE_CACHE: no duplicate whole-gallery allocation.
+        cache = None
         for start in tqdm(range(0, len(image_paths), batch_size), desc="BLIP preprocess images"):
-            batch_paths = image_paths[start : start + batch_size]
-            images = [Image.open(p).convert("RGB") for p in batch_paths]
-            inputs = self.processor(images=images, return_tensors="pt")
-            # fp16 on CPU halves memory: the full CUB test split (5794 images at 384 px)
-            # would otherwise need about 10 GB of RAM
-            tensors.append(inputs["pixel_values"].half())
-        return torch.cat(tensors, dim=0)
+            images = []
+            for p in image_paths[start:start + batch_size]:
+                with Image.open(p) as im:
+                    images.append(im.convert("RGB"))
+            batch = self.processor(images=images, return_tensors="pt")["pixel_values"].half()
+            if cache is None:
+                cache = torch.empty((len(image_paths), *batch.shape[1:]), dtype=torch.float16)
+            cache[start:start + len(images)].copy_(batch)
+        if cache is None:
+            raise ValueError("Empty image gallery")
+        return cache
 
     @torch.no_grad()
     def encode_images(

@@ -1,0 +1,22 @@
+{
+  "person": "Person C",
+  "domain": "Fine-grained",
+  "dataset": "cub200",
+  "model": "BLIP zero-shot (ITC-only)",
+  "n_images": 1000,
+  "n_captions": 1000,
+  "note": "evaluated on the first 1000 test images; re-run scripts/run_experiments.py for the full test split",
+  "metrics": {
+    "i2t_r1": 2.3,
+    "i2t_r5": 11.4,
+    "i2t_r10": 19.400000000000002,
+    "i2t_medr": 45.0,
+    "i2t_meanr": 96.913,
+    "t2i_r1": 2.6,
+    "t2i_r5": 10.100000000000001,
+    "t2i_r10": 16.1,
+    "t2i_medr": 58.0,
+    "t2i_meanr": 126.566,
+    "rsum": 61.900000000000006
+  }
+}

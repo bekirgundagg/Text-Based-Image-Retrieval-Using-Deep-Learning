@@ -90,7 +90,7 @@ def main() -> None:
     rows = aggregate_results(res_dir)
 
     with (res_dir / "results_person_c.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=ALL_COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=ALL_COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     md = "# Part C results (test split)\n\n" + to_markdown(rows) + "\n"

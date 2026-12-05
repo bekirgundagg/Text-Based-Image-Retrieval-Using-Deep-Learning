@@ -18,7 +18,8 @@ Metrics: Recall@1/5/10, median and mean rank for image-to-text (I2T) and text-to
 | `eval/metrics.py` | Recall@K, median and mean rank in both directions, rSum |
 | `eval/results_aggregator.py` | Collects `results/*.json` into `results/results_person_c.{csv,md,tex}` |
 | `scripts/prepare_datasets.py` | Command-line entry point for the manifest builders |
-| `scripts/train_dual_encoder.py` | Trains and tests the dual encoder |
+| `scripts/train_dual_encoder.py` | Original Flowers dual-encoder training |
+| `scripts/train_dual_encoder_rescue.py` | Final CUB dual-encoder run: 1 frozen + 3 full fine-tuning epochs |
 | `scripts/eval_blip.py` | Zero-shot BLIP evaluation (ITC-only and ITC + ITM) |
 | `scripts/train_blip.py` | Fine-tunes BLIP's ITC branch, then tests it like the zero-shot model |
 | `scripts/run_experiments.py` | Runs all experiments on the common test protocol and rebuilds the table |
@@ -71,15 +72,55 @@ Results are written to `results/<dataset>_<model>.json`; `python -m eval.results
 
 ## Results (test split)
 
-See `results/results_person_c.md`. The current BLIP numbers were computed on the first 1000 test images and the
-dual-encoder numbers on the full split (CUB 5794, Flowers 614 images); `scripts/run_experiments.py` re-evaluates
-all models on the same gallery and adds the fine-tuned BLIP rows.
+See [results/results_person_c.md](results/results_person_c.md) for all ten final rows.
+Every model uses 5794 CUB images/captions or 1228 Flowers images/captions.
 
-## Demo
+| Dataset | Train | Validation | Test |
+|---|---:|---:|---:|
+| CUB | 5395 | 599 | 5794 |
+| Flowers | 6143 | 818 | 1228 |
+
+CUB retains the official image test split and reserves 10% of the training split for validation (seed 42).
+Flowers uses a random 75/10/15 image split (seed 42), **not** the official Oxford split or a class-disjoint Reed protocol.
+Training samples a caption; evaluation uses the first caption only. Recall values are percentages.
+
+### Final CUB dual-encoder run
+
+The original eight-epoch CUB run stayed near chance in validation and test. It is preserved under
+`experiments/archive/cub200_dual_failed.json` and excluded from the final table.
+The replacement run used four epochs: frozen backbones with head LR 1e-3 for epoch 1;
+full backbone LR 1e-5 and head LR 1e-4 for epochs 2–4, AdamW weight decay 1e-2,
+batch 32, gradient clipping 1, seed 42 and fixed stage learning rates.
+Epoch 4 was selected by validation rSum (114.02); test rSum is 20.31.
+This is a documented exploratory rerun after an unsuccessful run, not a multi-seed estimate.
+`--lr` is retained for compatibility in the rescue script; its recorded per-stage learning rates above govern training.
+Flowers retains its original eight-epoch training. The experiment runner selects the rescue script only for CUB.
+
+BLIP was ITC fine-tuned for five epochs, selecting best validation checkpoints (CUB epoch 4, Flowers epoch 5).
+The ITM head and cross-attention were not separately trained with an ITM loss; shared encoder weights changed.
+ITM@16 improved CUB T2I R@1 (3.02 → 3.38), but reduced Flowers T2I R@1 (9.53 → 7.98).
+Do not claim re-ranking consistently improves retrieval.
+Logs, manifest hashes and the supplied environment snapshot are under `experiments/`.
+The environment snapshot is session evidence, not proof of identical dependencies across every run.
+
+## Demo with trained BLIP
 
 ```bash
-python -m demo.app --data-root datasets --share
+python -m demo.app --data-root datasets --checkpoint-root /path/to/run_v1/checkpoints/blip --share
 ```
 
-Opens a Gradio interface with a text-to-image tab (optional ITM re-ranking) and an image-to-text tab over a
-subset of the test images (`--max-images`, default 300).
+Required weights: `<checkpoint-root>/cub200/best.pt` and/or `flowers102/best.pt`, matching the datasets available
+under `data-root`. Missing or incompatible weights cause an error. `--zero-shot` explicitly selects the original COCO model.
+Queries are serialized so switching datasets cannot mix model weights and cached embeddings.
+The demo uses the first 300 test images and one caption per image; full-test scores are reported separately.
+The T2I tab supports optional ITM@16; the I2T tab uses ITC only.
+
+Open the supplied `person_c_demo.ipynb` in Colab for a no-training demo using saved Drive manifests and weights.
+The notebook downloads images to temporary Colab storage, validates weight loading and runs a sample query before launching.
+Local syntax, result consistency and checkpoint-routing checks passed. Bekir reported completing the Colab demo test on 2026-12-05; runtime logs/screenshots were not included in this repository.
+
+## Delivery
+
+Commit code, result JSON/CSV/Markdown/LaTeX, logs and documentation. Keep datasets, checkpoints and model caches outside Git.
+Preserve the BLIP weights in `CMPE460_C_final/run_v1/checkpoints/blip/` and the rescued dual weights in
+`CMPE460_C_final/cub_rescue_v1/checkpoints/cub200/best.pt` in Drive; do not delete them after submission.

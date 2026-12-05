@@ -151,8 +151,9 @@ def main() -> None:
     zero_shot_val = val_rsum(retriever, val_corpus)
     print(f"[val] epoch 0 (zero-shot) rsum={zero_shot_val['rsum']:.2f}")
     history = [{"epoch": 0, "train_loss": None, **zero_shot_val}]
-    best_rsum, best_epoch = zero_shot_val["rsum"], 0
-    best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    # REVIEWED_TRAINED_SELECTION: epoch 0 stays in history, not fine-tuned candidates.
+    best_rsum, best_epoch = float("-inf"), -1
+    best_state = None
 
     for epoch in range(1, args.epochs + 1):
         model.train()
@@ -180,8 +181,17 @@ def main() -> None:
         if val["rsum"] > best_rsum:
             best_rsum, best_epoch = val["rsum"], epoch
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            if not args.no_save_checkpoint:
+                checkpoint_path = Path(args.output_dir) / args.dataset / "best.pt"
+                checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+                temp_path = checkpoint_path.with_suffix(".pt.tmp")
+                torch.save(best_state, temp_path)
+                temp_path.replace(checkpoint_path)
+
 
     print(f"[train] best epoch {best_epoch} (val rsum {best_rsum:.2f})")
+    if best_state is None:
+        raise RuntimeError("No valid trained checkpoint; check losses and validation")
     model.load_state_dict(best_state)
     if not args.no_save_checkpoint:
         ckpt = Path(args.output_dir) / args.dataset / "best.pt"

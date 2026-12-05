@@ -53,8 +53,10 @@ def main() -> None:
         if "finetune" in args.steps:
             run("scripts.train_blip", "--dataset", dataset, "--data-dir", data_dir, "--top-k", args.top_k, *common)
         if "dual_encoder" in args.steps:
-            run("scripts.train_dual_encoder", "--dataset", dataset, "--data-dir", data_dir,
-                "--epochs", "8", "--batch-size", "32", "--lr", "1e-4", *common)
+            module = "scripts.train_dual_encoder_rescue" if dataset == "cub200" else "scripts.train_dual_encoder"
+            epochs = "4" if dataset == "cub200" else "8"
+            run(module, "--dataset", dataset, "--data-dir", data_dir,
+                "--epochs", epochs, "--batch-size", "32", "--lr", "1e-4", *common)
 
     run("eval.results_aggregator", "--results-dir", args.results_dir)
 

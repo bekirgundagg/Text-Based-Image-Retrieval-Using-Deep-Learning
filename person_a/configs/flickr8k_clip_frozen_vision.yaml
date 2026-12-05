@@ -1,5 +1,0 @@
-base: flickr8k_clip.yaml
-experiment_name: flickr8k_clip_frozen_vision
-setting: "frozen image tower"
-model:
-  freeze: vision

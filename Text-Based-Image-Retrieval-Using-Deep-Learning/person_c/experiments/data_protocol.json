@@ -1,0 +1,30 @@
+{
+  "cub200": {
+    "train": {
+      "n_images": 5395,
+      "sha256": "4b14858bde43ca783deacf8c029170358e7ec07e7c8ac3ba1cba313df1232629"
+    },
+    "val": {
+      "n_images": 599,
+      "sha256": "a71550ce24aa3c8c894450e08ac49c0d2c5207faa92a87789a17011ff5fdc515"
+    },
+    "test": {
+      "n_images": 5794,
+      "sha256": "b8642f4b9798c08c126577168bacaa669464927b3ac446e77c66a9c7996695cb"
+    }
+  },
+  "flowers102": {
+    "train": {
+      "n_images": 6143,
+      "sha256": "dd420dd0611b5ef3ac01d4eca4a974145cae4e3529e8875b86cfc9a439b25f5b"
+    },
+    "val": {
+      "n_images": 818,
+      "sha256": "5080b838dc4f5a4122156291df64b114775cc7c11590fd303a3ee2d3008ce668"
+    },
+    "test": {
+      "n_images": 1228,
+      "sha256": "1d0c891fb6db478845840f07c954619795f2656e2a52d9e9a79c3551703dbd8a"
+    }
+  }
+}

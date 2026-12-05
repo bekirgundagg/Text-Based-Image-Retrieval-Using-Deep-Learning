@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+**/datasets/
+**/checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.tar.gz
+*.tgz
+*.zip

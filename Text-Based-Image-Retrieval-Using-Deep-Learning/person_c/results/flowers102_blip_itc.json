@@ -3,20 +3,19 @@
   "domain": "Fine-grained",
   "dataset": "flowers102",
   "model": "BLIP zero-shot (ITC-only)",
-  "n_images": 1000,
-  "n_captions": 1000,
-  "note": "evaluated on the first 1000 test images; re-run scripts/run_experiments.py for the full test split",
+  "n_images": 1228,
+  "n_captions": 1228,
   "metrics": {
-    "i2t_r1": 3.3000000000000003,
-    "i2t_r5": 11.0,
-    "i2t_r10": 17.599999999999998,
-    "i2t_medr": 51.0,
-    "i2t_meanr": 97.218,
-    "t2i_r1": 2.1,
-    "t2i_r5": 8.1,
-    "t2i_r10": 14.399999999999999,
-    "t2i_medr": 73.0,
-    "t2i_meanr": 133.651,
-    "rsum": 56.5
+    "i2t_r1": 2.687296416938111,
+    "i2t_r5": 9.853420195439739,
+    "i2t_r10": 14.90228013029316,
+    "i2t_medr": 62.0,
+    "i2t_meanr": 117.90390879478828,
+    "t2i_r1": 1.710097719869707,
+    "t2i_r5": 6.514657980456026,
+    "t2i_r10": 12.052117263843648,
+    "t2i_medr": 88.5,
+    "t2i_meanr": 161.12540716612378,
+    "rsum": 47.71986970684039
   }
 }

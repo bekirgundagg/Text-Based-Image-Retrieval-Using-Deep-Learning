@@ -1,5 +1,0 @@
-base: flickr8k_vsepp.yaml
-experiment_name: flickr8k_vsepp_sum
-setting: "sum of negatives (VSE0)"
-loss:
-  max_violation: false
